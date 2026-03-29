@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU HỆ SINH DỤC NỮ</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #fda4af; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #e11d48; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ SINH DỤC NỮ
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+
+Phần I: Cơ quan Sinh dục Trong
+Mục 1.: Buồng trứng 
+Câu 1. Chức năng của buồng trứng bao gồm:
+A. Chỉ sản sinh noãn.
+B. Chỉ bài tiết hormone sinh dục nữ (progesterone và estrogen).
+C. Vừa sản sinh noãn, vừa bài tiết hormone sinh dục nam (androgen).
+D. Vừa sản sinh noãn, vừa bài tiết hormone sinh dục nữ (progesterone và estrogen).
+Đáp án: D
+Giải thích: Buồng trứng là một tuyến sinh dục có hai chức năng chính: chức năng ngoại tiết là sản sinh ra noãn (tế bào trứng) và chức năng nội tiết là bài tiết các hormone sinh dục nữ, chủ yếu là progesterone và estrogen, có vai trò quan trọng trong việc điều hòa chu kỳ kinh nguyệt và phát triển các đặc tính sinh dục thứ phát ở nữ giới. Một số lượng nhỏ androgen cũng được sản xuất nhưng chức năng chính vẫn là sản xuất hormone nữ.
+
+Câu 2. Hố buồng trứng, nơi buồng trứng thường trú ngụ, được giới hạn phía sau bởi:
+A. Thừng động mạch rốn.
+B. Niệu quản và các mạch chậu trong.
+C. Các quai ruột non.
+D. Dây chằng tròn của tử cung.
+Đáp án: B
+Giải thích: Hố buồng trứng được giới hạn bởi các gờ phúc mạc do các cấu trúc bên dưới đội lên. Phía trước là thừng động mạch rốn (di tích của động mạch rốn), và phía sau là niệu quản cùng các mạch máu chậu trong cùng bên. Do đó, qua phúc mạc thành, mặt ngoài của buồng trứng liên quan trực tiếp với niệu quản và các mạch chậu trong.
+
+Câu 3. Động mạch buồng trứng có nguyên ủy từ đâu?
+A. Động mạch chậu trong.
+B. Động mạch chậu ngoài.
+C. Động mạch chủ bụng, ngay bên dưới các động mạch thận.
+D. Động mạch tử cung.
+Đáp án: C
+Giải thích: Động mạch buồng trứng là các nhánh của động mạch chủ bụng, tách ra ngay bên dưới các động mạch thận. Vị trí nguyên ủy cao này phản ánh quá trình di chuyển của buồng trứng từ vị trí gần thận trong thời kỳ phôi thai xuống vùng chậu hông khi cơ thể phát triển. Điều này khác biệt với hầu hết các cơ quan vùng chậu khác được cấp máu bởi các nhánh của động mạch chậu trong.
+
+Câu 4. Đặc điểm giải phẫu nào giải thích tại sao viêm nhiễm ở buồng trứng phải có thể bị chẩn đoán nhầm với viêm ruột thừa?
+A. Buồng trứng phải và ruột thừa cùng được cấp máu bởi động mạch mạc treo tràng trên.
+B. Buồng trứng phải có chung đường dẫn lưu bạch huyết với ruột thừa.
+C. Buồng trứng phải nằm gần với manh tràng và ruột thừa ở hố chậu phải.
+D. Thần kinh chi phối cảm giác cho buồng trứng phải và ruột thừa xuất phát từ cùng một đoạn tủy sống.
+Đáp án: C
+Giải thích: Về mặt vị trí giải phẫu, ở bên phải, phía trên và phía ngoài của buồng trứng là chỗ nối hồi tràng - manh tràng, manh tràng và ruột thừa. Sự gần gũi về mặt không gian này khiến cho các triệu chứng đau và viêm ở vùng buồng trứng phải (như u nang buồng trứng xoắn, vỡ nang hoàng thể, viêm phần phụ) có thể rất giống với triệu chứng của viêm ruột thừa, gây khó khăn cho việc chẩn đoán phân biệt trên lâm sàng.
+
+Câu 5. Tĩnh mạch buồng trứng bên trái đổ trực tiếp vào tĩnh mạch nào?
+A. Tĩnh mạch chủ dưới.
+B. Tĩnh mạch thận trái.
+C. Tĩnh mạch chậu trong trái.
+D. Tĩnh mạch lách.
+Đáp án: B
+Giải thích: Các tĩnh mạch buồng trứng tạo thành đám rối hình dây leo, sau đó hợp lại thành tĩnh mạch buồng trứng. Có sự khác biệt về đường đi giữa hai bên: tĩnh mạch buồng trứng phải đổ trực tiếp vào tĩnh mạch chủ dưới, trong khi tĩnh mạch buồng trứng trái đổ vào tĩnh mạch thận trái trước khi máu được dẫn về tĩnh mạch chủ dưới. Đây là một điểm khác biệt giải phẫu quan trọng cần lưu ý.
+
+Câu 6. Dây chằng treo buồng trứng có vai trò quan trọng vì nó chứa:
+A. Dây chằng riêng buồng trứng.
+B. Các sợi cơ trơn giúp nâng đỡ buồng trứng.
+C. Các mạch máu và thần kinh của buồng trứng.
+D. Di tích của ống trung thận.
+Đáp án: C
+Giải thích: Dây chằng treo buồng trứng là một nếp phúc mạc đi từ thành bên chậu hông tới đầu vòi của buồng trứng. Tầm quan trọng của nó nằm ở chỗ nó chứa các mạch máu (động mạch và tĩnh mạch) và các sợi thần kinh của buồng trứng khi chúng đi từ thành bụng sau vào chậu hông để đến buồng trứng. Khi phẫu thuật cắt buồng trứng, việc kẹp và thắt dây chằng này là một bước quan trọng để kiểm soát nguồn mạch chính.
+
+Câu 7. Lớp nào của buồng trứng là nơi chứa các nang trứng ở các giai đoạn phát triển khác nhau?
+A. Tủy buồng trứng 
+B. Áo trắng 
+C. Vỏ buồng trứng 
+D. Biểu mô mầm 
+Đáp án: C
+Giải thích: Buồng trứng được cấu tạo bởi vùng vỏ và vùng tủy. Vỏ buồng trứng là lớp mô đặc ở phía ngoài, bao quanh tủy, và là nơi diễn ra các hoạt động chức năng chính của buồng trứng. Nó chứa các nang trứng ở các giai đoạn khác nhau của quá trình phát triển, từ nang nguyên thủy, nang sơ cấp, thứ cấp, nang trứng chín (nang Graafian), cho đến thể vàng và thể trắng. Tủy buồng trứng chủ yếu chứa mô liên kết lỏng lẻo, các mạch máu và thần kinh.
+
+Câu 8. Bề mặt của buồng trứng ở phụ nữ trong độ tuổi sinh sản thường có đặc điểm gì?
+A. Nhẵn bóng và có màu hồng.
+B. Trắng đục và nhẵn.
+C. Bị biến dạng và có sẹo.
+D. Có các rãnh sâu song song.
+Đáp án: C
+Giải thích: Trước khi quá trình rụng trứng bắt đầu (trước dậy thì), buồng trứng có bề mặt nhẵn. Tuy nhiên, sau tuổi dậy thì, mỗi chu kỳ kinh nguyệt lại có sự phóng noãn. Sau khi phóng noãn, thể vàng được hình thành và sau đó thoái hóa thành thể trắng, để lại một "sẹo phóng noãn" trên bề mặt buồng trứng. Do quá trình này lặp đi lặp lại, bề mặt của buồng trứng ở phụ nữ trong độ tuổi sinh sản trở nên không đều, bị biến dạng do nhiều sẹo để lại.
+
+Câu 9. Dây chằng nào sau đây nối đầu tử cung của buồng trứng với sừng tử cung?
+A. Dây chằng rộng.
+B. Dây chằng treo buồng trứng.
+C. Dây chằng tròn.
+D. Dây chằng riêng buồng trứng.
+Đáp án: D
+Giải thích: Dây chằng riêng buồng trứng là một dải mô liên kết đặc, chạy trong lá sau của dây chằng rộng, có chức năng kết nối đầu dưới (đầu tử cung) của buồng trứng với sừng tử cung, ngay vị trí bên dưới chỗ cắm vào của vòi tử cung. Nó giúp cố định vị trí tương đối của buồng trứng so với tử cung.
+
+Câu 10. Bạch huyết của buồng trứng chủ yếu dẫn lưu về nhóm hạch nào?
+A. Hạch bẹn nông.
+B. Hạch chậu trong.
+C. Hạch cạnh động mạch chủ bụng.
+D. Hạch bịt.
+Đáp án: C
+Giải thích: Do nguồn gốc phôi thai học cao (gần thận), đường dẫn lưu bạch huyết của buồng trứng đi theo đường đi của các mạch máu buồng trứng. Các mạch bạch huyết chủ yếu đi lên trên cùng với tĩnh mạch buồng trứng để đổ vào các hạch bạch huyết cạnh động mạch chủ bụng, nằm gần nguyên ủy của các động mạch thận. Đây là con đường di căn chính của ung thư buồng trứng.
+
+Mục 1.2: Vòi tử cung 
+Câu 11. Sự thụ tinh bình thường xảy ra ở đoạn nào của vòi tử cung?
+A. Đoạn nội thành 
+B. Đoạn eo 
+C. Đoạn bóng 
+D. Đoạn phễu 
+Đáp án: C
+Giải thích: Đoạn bóng là đoạn dài nhất và rộng nhất của vòi tử cung. Lòng ống ở đây rộng, niêm mạc có nhiều nếp gấp phức tạp, tạo điều kiện thuận lợi cho việc noãn và tinh trùng gặp nhau. Do đó, đây là nơi thường xảy ra quá trình thụ tinh nhất.
+
+Câu 12. Đoạn vòi tử cung có đường kính lòng ống hẹp nhất là:
+A. Đoạn nội thành.
+B. Đoạn eo.
+C. Đoạn bóng.
+D. Đoạn phễu.
+Đáp án: A
+Giải thích: Vòi tử cung có 4 đoạn với kích thước khác nhau. Đoạn nội thành (hay đoạn tử cung) là đoạn nằm trong thành cơ tử cung, có chiều dài khoảng 1 cm và đường kính lòng ống chỉ khoảng 0.7 mm, là đoạn hẹp nhất. Đoạn eo rộng hơn một chút (1−5 mm), đoạn bóng là rộng nhất (lên tới 1 cm).
+
+Câu 13. Viêm vòi tử cung có thể làm tăng nguy cơ của tình trạng nào sau đây do ảnh hưởng đến chức năng của niêm mạc?
+A. Lạc nội mạc tử cung.
+B. Chửa ngoài tử cung.
+C. U xơ tử cung.
+D. Sa sinh dục.
+Đáp án: B
+Giải thích: Niêm mạc vòi tử cung có các tế bào lông và tế bào tiết. Tế bào lông có chức năng vận chuyển phôi về phía buồng tử cung. Khi bị viêm, các tế bào lông có thể bị tổn thương hoặc dính lại, làm cản trở hoặc ngăn chặn quá trình di chuyển của phôi. Kết quả là phôi có thể làm tổ ngay tại vòi tử cung thay vì trong buồng tử cung, gây ra tình trạng chửa ngoài tử cung, một cấp cứu sản phụ khoa nguy hiểm.
+
+Câu 14. Cấu trúc nào của vòi tử cung có vai trò "tóm bắt" noãn sau khi rụng trứng?
+A. Eo vòi.
+B. Bóng vòi.
+C. Lỗ bụng.
+D. Các tua vòi 
+Đáp án: D
+Giải thích: Các tua vòi là những mỏm niêm mạc giống như ngón tay ở đầu ngoài của phễu vòi. Vào thời điểm rụng trứng, các tua vòi cương lên do tăng tưới máu, trở nên linh động và "quét" trên bề mặt buồng trứng để tóm bắt noãn được phóng thích từ nang trứng và đưa vào lòng vòi tử cung. Tua buồng trứng là tua dài nhất và gắn vào buồng trứng, đóng vai trò quan trọng trong quá trình này.
+
+Câu 15. Vòi tử cung được cấp máu bởi các nhánh từ hai động mạch chính nào?
+A. Động mạch chủ bụng và động mạch chậu chung.
+B. Động mạch buồng trứng và động mạch tử cung.
+C. Động mạch thẹn trong và động mạch bịt.
+D. Động mạch bàng quang trên và động mạch trực tràng giữa.
+Đáp án: B
+Giải thích: Vòi tử cung nhận máu từ hai nguồn. Nguồn thứ nhất là nhánh vòi của động mạch buồng trứng (từ động mạch chủ bụng). Nguồn thứ hai là nhánh vòi của động mạch tử cung (từ động mạch chậu trong). Hai nhánh này chạy dọc theo bờ dưới của vòi tử cung trong mạc treo vòi và nối tiếp với nhau, tạo thành một mạng lưới cấp máu phong phú.
+
+Câu 16. Lớp cơ của vòi tử cung có vai trò gì?
+A. Tiết dịch nuôi dưỡng phôi.
+B. Tạo nhu động để đẩy noãn hoặc phôi về phía tử cung.
+C. Giúp các tua vòi cương lên để bắt noãn.
+D. Ngăn không cho vi khuẩn từ âm đạo đi lên.
+Đáp án: B
+Giải thích: Lớp cơ của vòi tử cung gồm tầng cơ vòng ở trong và tầng cơ dọc ở ngoài. Sự co bóp nhịp nhàng của các lớp cơ này tạo ra sóng nhu động, giúp đẩy noãn (hoặc trứng đã thụ tinh) di chuyển từ phễu vòi, qua bóng vòi, eo vòi và vào buồng tử cung. Đây là một cơ chế vận chuyển tích cực, phối hợp với hoạt động của các tế bào lông trên bề mặt niêm mạc.
+
+Câu 17. Mạc treo vòi tử cung là một phần của cấu trúc nào lớn hơn?
+A. Dây chằng tròn.
+B. Dây chằng tử cung - cùng.
+C. Dây chằng rộng.
+D. Mạc treo buồng trứng.
+Đáp án: C
+Giải thích: Dây chằng rộng là một nếp phúc mạc lớn gồm hai lá, nối tử cung với thành bên chậu hông. Dây chằng rộng được chia thành ba phần: mạc treo tử cung là phần lớn nhất, mạc treo buồng trứng nối buồng trứng với dây chằng rộng, và mạc treo vòi tử cung là phần trên cùng của dây chằng rộng, bao bọc và nâng đỡ vòi tử cung.
+
+Mục 1.3: Tử cung 
+Câu 18. Tư thế bình thường của tử cung, giúp ngăn ngừa sa tử cung, được mô tả là:
+A. Ngả sau và gấp sau.
+B. Ngả trước và gấp sau.
+C. Ngả sau và gấp trước.
+D. Ngả trước và gấp trước.
+Đáp án: D
+Giải thích: Ở đa số phụ nữ, tử cung có tư thế ngả trước và gấp trước. Ngả trước nghĩa là trục của cổ tử cung tạo một góc khoảng 90∘ ra trước so với trục của âm đạo. Gấp trước nghĩa là thân tử cung tạo một góc khoảng 120∘ ra trước so với cổ tử cung. Tư thế này làm cho trọng lực của tử cung đè lên bàng quang ở phía trước thay vì dồn thẳng xuống âm đạo, do đó giúp ngăn ngừa sa tử cung.
+
+Câu 19. Trong phẫu thuật cắt tử cung, cấu trúc nào có nguy cơ bị tổn thương cao nhất khi kẹp động mạch tử cung?
+A. Buồng trứng.
+B. Niệu quản.
+C. Dây chằng tròn.
+D. Trực tràng.
+Đáp án: B
+Giải thích: Đây là một trong những mối liên quan giải phẫu quan trọng và nguy hiểm nhất trong phẫu thuật phụ khoa. Động mạch tử cung chạy trong nền của dây chằng rộng và bắt chéo phía TRƯỚC niệu quản ở vị trí cách bờ bên cổ tử cung khoảng 1.5 cm. Mối quan hệ "nước (niệu quản) chảy dưới cầu (động mạch tử cung)" này khiến niệu quản rất dễ bị kẹp, thắt hoặc cắt nhầm trong lúc phẫu thuật viên cố gắng kiểm soát chảy máu từ động mạch tử cung.
+
+Câu 20. Vùng chuyển tiếp ở cổ tử cung, nơi có nguy cơ cao phát triển tân sản, là ranh giới giữa hai loại biểu mô nào?
+A. Biểu mô trụ đơn và biểu mô vuông đơn.
+B. Biểu mô vảy tầng sừng hóa và không sừng hóa.
+C. Biểu mô trụ tiết nhầy (nội cổ tử cung) và biểu mô vảy tầng không sừng hóa (ngoại cổ tử cung).
+D. Biểu mô chuyển tiếp và biểu mô trụ đơn.
+Đáp án: C
+Giải thích: Cổ tử cung có hai loại biểu mô khác nhau. Lòng ống cổ tử cung (nội cổ tử cung) được lót bằng biểu mô trụ đơn tiết nhầy. Phần cổ tử cung nhô vào âm đạo (ngoại cổ tử cung) được phủ bởi biểu mô vảy tầng không sừng hóa. Vùng ranh giới nơi hai loại biểu mô này gặp nhau được gọi là vùng chuyển tiếp. Đây là khu vực có hoạt động tế bào mạnh mẽ và rất nhạy cảm với các yếu tố gây bệnh như virus HPV, do đó là nơi thường xuyên xuất phát các tổn thương tiền ung thư và ung thư cổ tử cung.
+
+Câu 21. Dây chằng nào sau đây chứa các sợi cơ trơn, đi từ sừng tử cung qua ống bẹn và tận cùng ở môi lớn?
+A. Dây chằng riêng buồng trứng.
+B. Dây chằng treo buồng trứng.
+C. Dây chằng rộng.
+D. Dây chằng tròn.
+Đáp án: D
+Giải thích: Dây chằng tròn là một dải cơ trơn và mô sợi, đi từ mặt trước dưới của sừng tử cung, chạy sang bên trong dây chằng rộng, chui qua lỗ bẹn sâu, đi trong ống bẹn và cuối cùng tỏa ra tận cùng trong mô mỡ của gò mu và môi lớn. Nó được coi là di tích của dây chằng bìu ở nam giới và có vai trò giữ tử cung ở tư thế ngả trước.
+
+Câu 22. Đường dẫn lưu bạch huyết theo dây chằng tròn giải thích cho sự di căn của ung thư tử cung đến nhóm hạch nào?
+A. Hạch cạnh động mạch chủ.
+B. Hạch chậu trong.
+C. Hạch bẹn nông.
+D. Hạch cùng.
+Đáp án: C
+Giải thích: Dây chằng tròn chứa các mạch bạch huyết dẫn lưu cho vùng sừng tử cung. Các mạch này đi cùng dây chằng qua ống bẹn và đổ vào các hạch bạch huyết bẹn nông. Mặc dù đây không phải là đường di căn chính của ung thư thân tử cung, nhưng nó giải thích tại sao trong một số trường hợp, ung thư từ vùng sừng tử cung có thể cho di căn đến hạch bẹn, một vị trí mà ban đầu có vẻ không liên quan.
+
+Câu 23. Lớp nào của thành tử cung có sự biến đổi theo chu kỳ kinh nguyệt và bị bong ra nếu không có sự thụ tinh?
+A. Thanh mạc 
+B. Cơ tử cung 
+C. Lớp dưới thanh mạc.
+D. Nội mạc tử cung 
+Đáp án: D
+Giải thích: Nội mạc tử cung là lớp trong cùng của tử cung, bao gồm lớp biểu mô và mô đệm giàu mạch máu. Dưới ảnh hưởng của hormone buồng trứng (estrogen và progesterone), lớp này dày lên trong mỗi chu kỳ kinh nguyệt để chuẩn bị cho phôi làm tổ. Nếu sự thụ tinh không xảy ra, lớp chức năng của nội mạc tử cung sẽ bị hoại tử và bong ra, gây ra hiện tượng hành kinh. Lớp đáy của nội mạc được giữ lại để tái tạo cho chu kỳ tiếp theo.
+
+Câu 24. Dây chằng nào được coi là phương tiện nâng đỡ chính (dây chằng chính) cho cổ tử cung và vòm âm đạo?
+A. Dây chằng tử cung - cùng.
+B. Dây chằng rộng.
+C. Dây chằng ngang cổ tử cung.
+D. Dây chằng mu - cổ tử cung.
+Đáp án: C
+Giải thích: Dây chằng ngang cổ tử cung (còn gọi là dây chằng chính hay dây chằng Mackenrodt) là một tấm mô liên kết dày và chắc, tỏa ra từ mặt bên của cổ tử cung và vòm âm đạo hai bên đến thành bên của chậu hông. Chúng được coi là phương tiện nâng đỡ quan trọng nhất, giữ cho tử cung không bị sa xuống. Sự yếu đi của dây chằng này là một trong những nguyên nhân chính gây sa tử cung.
+
+Câu 25. Túi cùng thấp nhất của khoang phúc mạc ở nữ giới, nơi dịch bệnh lý thường tụ lại, là:
+A. Túi cùng bàng quang - tử cung.
+B. Túi cùng trực tràng - tử cung (túi cùng Douglas).
+C. Hố buồng trứng.
+D. Khoang trước bàng quang.
+Đáp án: B
+Giải thích: Phúc mạc phủ mặt sau tử cung, phần trên âm đạo rồi lật lên phủ mặt trước trực tràng, tạo thành túi cùng trực tràng - tử cung (còn gọi là túi cùng Douglas). Đây là nơi thấp nhất trong khoang phúc mạc của nữ giới khi ở tư thế đứng. Do đó, dịch (máu, mủ, dịch cổ trướng) trong ổ bụng có xu hướng tụ lại ở đây. Có thể thăm khám và chọc hút dịch ở túi cùng này qua thành sau của vòm âm đạo.
+
+Câu 26. Cổ tử cung của người đã sinh đẻ thường có đặc điểm lỗ ngoài như thế nào?
+A. Hình tròn, nhỏ.
+B. Hình khe ngang, có thể có vết rách.
+C. Đóng kín hoàn toàn.
+D. Hình ngôi sao.
+Đáp án: B
+Giải thích: Ở người phụ nữ chưa sinh đẻ, lỗ ngoài của cổ tử cung thường có hình tròn và nhỏ. Sau khi sinh con qua đường âm đạo, cổ tử cung bị nong rộng ra, khiến cho lỗ ngoài bị biến dạng, thường trở thành một khe ngang và có thể có những vết rách ở mép, chia cổ tử cung thành môi trước và môi sau rõ rệt hơn.
+
+Câu 27. Các nếp lá cọ là cấu trúc đặc trưng của niêm mạc ở đâu?
+A. Buồng tử cung.
+B. Lòng ống cổ tử cung.
+C. Lòng âm đạo.
+D. Lòng vòi tử cung.
+Đáp án: B
+Giải thích: Niêm mạc của ống cổ tử cung có cấu trúc đặc biệt. Trên thành trước và thành sau có các nếp dọc giữa, từ đó tỏa ra các nếp nhỏ hơn chạy chếch lên trên và sang bên, trông giống như cành cây hay lá cọ. Các nếp này ở hai thành đối diện lồng vào nhau, giúp đóng kín ống cổ tử cung và tạo thành một hàng rào bảo vệ chống lại sự xâm nhập của vi khuẩn từ âm đạo vào buồng tử cung.
+
+Câu 28. Động mạch tử cung là nhánh của động mạch nào?
+A. Động mạch chủ bụng.
+B. Động mạch chậu ngoài.
+C. Nhánh trước của động mạch chậu trong.
+D. Động mạch buồng trứng.
+Đáp án: C
+Giải thích: Tử cung được cấp máu chủ yếu bởi hai động mạch tử cung. Mỗi động mạch tử cung là một nhánh lớn tách ra từ nhánh trước của động mạch chậu trong. Nó chạy vào trong và ra trước, đi qua nền dây chằng rộng để đến bờ bên của cổ tử cung rồi đi lên dọc theo bờ bên tử cung.
+
+Mục 1.4: Âm đạo 
+Câu 29. Thành trước của nửa trên âm đạo liên quan mật thiết với cấu trúc nào?
+A. Trực tràng.
+B. Niệu đạo.
+C. Đáy bàng quang và đoạn cuối của niệu quản.
+D. Xương mu.
+Đáp án: C
+Giải thích: Thành trước âm đạo có liên quan với hai cấu trúc tiết niệu quan trọng. Nửa trên của thành trước liên quan với đáy của bàng quang và nơi hai niệu quản đổ vào bàng quang. Nửa dưới của thành trước liên quan với niệu đạo. Sự liên quan mật thiết này giải thích tại sao các tổn thương sản khoa ở thành trước âm đạo có thể gây ra rò bàng quang - âm đạo hoặc rò niệu đạo - âm đạo.
+
+Câu 30. Ung thư ở một phần ba dưới của âm đạo có khả năng di căn đến nhóm hạch bạch huyết nào đầu tiên?
+A. Hạch chậu trong.
+B. Hạch chậu ngoài.
+C. Hạch cạnh động mạch chủ.
+D. Hạch bẹn nông.
+Đáp án: D
+Giải thích: Dẫn lưu bạch huyết của âm đạo được chia thành các vùng rõ rệt. Phần trên và giữa âm đạo dẫn lưu về các hạch trong chậu hông (hạch chậu trong và ngoài). Tuy nhiên, phần dưới của âm đạo (dưới vị trí màng trinh) có chung đường dẫn lưu bạch huyết với âm hộ và da vùng tầng sinh môn, do đó sẽ đổ về nhóm hạch bẹn nông. Đây là một nguyên tắc quan trọng trong việc đánh giá và điều trị ung thư âm đạo.
+
+Câu 31. Niêm mạc âm đạo được lót bởi loại biểu mô nào?
+A. Biểu mô trụ đơn tiết nhầy.
+B. Biểu mô lát tầng không sừng hóa.
+C. Biểu mô vuông đơn.
+D. Biểu mô chuyển tiếp.
+Đáp án: B
+Giải thích: Âm đạo là một ống cơ sợi được lót bởi biểu mô lát tầng không sừng hóa. Loại biểu mô này có đặc tính bền chắc, chịu được ma sát trong quá trình giao hợp và sinh đẻ. Nó không chứa các tuyến tiết nhầy; sự bôi trơn của âm đạo chủ yếu đến từ dịch tiết của cổ tử cung và các tuyến tiền đình lớn (Bartholin).
+
+Câu 32. Vòm âm đạo sau có liên quan lâm sàng quan trọng với cấu trúc nào?
+A. Bàng quang.
+B. Túi cùng trực tràng - tử cung (túi cùng Douglas).
+C. Niệu quản.
+D. Cơ nâng hậu môn.
+Đáp án: B
+Giải thích: Vòm âm đạo là khoang cùng cụt bao quanh cổ tử cung. Vòm sau là phần sâu nhất và nó liên quan trực tiếp với túi cùng trực tràng - tử cung (túi cùng Douglas), là nơi thấp nhất của ổ phúc mạc. Mối liên quan này cho phép các bác sĩ có thể thăm khám (sờ thấy các khối u, viêm nhiễm) hoặc thực hiện thủ thuật chọc dò (hút dịch, máu, mủ) trong túi cùng Douglas thông qua thành sau của vòm âm đạo.
+
+Câu 33. Nguồn cấp máu chính cho âm đạo đến từ các nhánh của động mạch nào?
+A. Động mạch buồng trứng và động mạch thẹn ngoài.
+B. Động mạch tử cung và động mạch âm đạo (nhánh của động mạch chậu trong).
+C. Động mạch trực tràng trên và động mạch trực tràng giữa.
+D. Động mạch bịt và động mạch mông dưới.
+Đáp án: B
+Giải thích: Âm đạo nhận máu từ nhiều nguồn. Nguồn chính là động mạch âm đạo, thường tách ra từ động mạch chậu trong. Ngoài ra, nó còn nhận các nhánh quan trọng từ nhánh âm đạo của động mạch tử cung. Các nhánh này tạo thành một mạng lưới nối phong phú ở thành trước và sau âm đạo.
+
+Phần II: Cơ quan Sinh dục Ngoài và Vú
+Mục 2.: Âm hộ và Âm vật 
+Câu 34. Tuyến tiền đình lớn (tuyến Bartholin) ở nữ giới có cấu trúc tương đồng với tuyến nào ở nam giới?
+A. Tinh hoàn.
+B. Tuyến tiền liệt.
+C. Túi tinh.
+D. Tuyến hành niệu đạo (tuyến Cowper).
+Đáp án: D
+Giải thích: Trong quá trình phát triển phôi thai, nhiều cấu trúc của hệ sinh dục nam và nữ phát triển từ cùng một nguồn gốc. Tuyến tiền đình lớn (Bartholin) ở nữ và tuyến hành niệu đạo (Cowper) ở nam đều phát triển từ cùng một cấu trúc phôi. Cả hai đều là các tuyến nhỏ, có chức năng tiết ra chất nhầy để bôi trơn (bôi trơn tiền đình âm đạo ở nữ và niệu đạo dương vật ở nam).
+
+Câu 35. Cấu trúc nào sau đây KHÔNG nằm trong tiền đình âm đạo?
+A. Lỗ niệu đạo ngoài.
+B. Lỗ âm đạo.
+C. Gò mu.
+D. Lỗ đổ ra của tuyến tiền đình lớn.
+Đáp án: C
+Giải thích: Tiền đình âm đạo là khoang nằm giữa hai môi bé, kéo dài từ âm vật ở trước tới hãm môi âm hộ ở sau. Đáy của tiền đình chứa lỗ niệu đạo ngoài, lỗ âm đạo và các lỗ đổ của các tuyến cạnh niệu đạo (Skene's) và tuyến tiền đình lớn (Bartholin). Gò mu là một cấu trúc lồi do mô mỡ tạo nên, nằm ở phía trước trên, tương ứng với khớp mu và không thuộc về tiền đình âm đạo.
+
+Câu 36. Âm vật được cấu tạo chủ yếu bởi loại mô nào?
+A. Mô cơ trơn.
+B. Mô mỡ.
+C. Mô cương.
+D. Mô tuyến.
+Đáp án: C
+Giải thích: Âm vật là cơ quan tương đồng với dương vật ở nam giới. Cấu trúc chính của nó là mô cương, bao gồm hai vật hang. Mô này có khả năng chứa đầy máu khi có kích thích tình dục, làm cho âm vật cương cứng. Quy đầu âm vật cũng được cấu tạo bởi mô cương xốp. Đây là cơ sở cho vai trò của âm vật trong phản ứng tình dục.
+
+Câu 37. Nguồn cấp máu động mạch cho phần trước của âm hộ (gò mu, môi lớn) chủ yếu đến từ:
+A. Động mạch thẹn trong.
+B. Động mạch thẹn ngoài.
+C. Động mạch đáy chậu.
+D. Động mạch tử cung.
+Đáp án: B
+Giải thích: Cấp máu cho cơ quan sinh dục ngoài có sự phân chia. Phần lớn các cấu trúc sâu hơn như âm vật, hành tiền đình được cấp máu bởi các nhánh của động mạch thẹn trong. Tuy nhiên, các cấu trúc da và mô dưới da ở phía trước như gò mu và môi lớn lại được cấp máu chủ yếu bởi các nhánh của động mạch thẹn ngoài, một nhánh của động mạch đùi.
+
+Câu 38. Thần kinh chi phối cảm giác cho hai phần ba sau của âm hộ (môi bé, tiền đình) là nhánh của thần kinh nào?
+A. Thần kinh chậu bẹn.
+B. Thần kinh sinh dục đùi.
+C. Thần kinh thẹn.
+D. Thần kinh bịt.
+Đáp án: C
+Giải thích: Chi phối thần kinh cho âm hộ cũng có sự phân chia trước-sau. Một phần ba phía trước (gò mu, phần trước môi lớn) được chi phối bởi thần kinh chậu bẹn. Hai phần ba phía sau, bao gồm các vùng nhạy cảm quan trọng như môi bé, âm vật và tiền đình, được chi phối bởi các nhánh của thần kinh đáy chậu, là một nhánh chính của thần kinh thẹn. Gây tê thần kinh thẹn là một thủ thuật được sử dụng để giảm đau trong khi sinh.
+
+Câu 39. Hãm môi âm hộ được tạo thành bởi:
+A. Sự hợp nhất của hai môi lớn ở phía trước.
+B. Sự hợp nhất của hai môi bé ở phía sau.
+C. Nếp da nối âm vật với môi bé.
+D. Bờ tự do của màng trinh.
+Đáp án: B
+Giải thích: Môi bé là hai nếp da nhỏ nằm trong môi lớn. Chúng kéo dài từ âm vật ở phía trước xuống dưới và ra sau. Ở phía sau, ngay trước thể đáy chậu, hai môi bé thường hợp nhất với nhau tạo thành một nếp gấp ngang gọi là hãm môi âm hộ.
+
+Câu 40. Hành tiền đình là hai khối mô cương nằm ở đâu?
+A. Ở hai bên của âm vật.
+B. Ở hai bên của lỗ âm đạo, sâu dưới môi bé.
+C. Phía trên lỗ niệu đạo ngoài.
+D. Trong thành của môi lớn.
+Đáp án: B
+Giải thích: Hành tiền đình là hai khối mô cương hình bầu dục, dài khoảng 3 cm, nằm ở hai bên của lỗ âm đạo. Chúng nằm sâu bên dưới cơ hành xốp và tương đồng với vật xốp của dương vật ở nam. Khi bị kích thích, chúng cũng cương lên, giúp làm hẹp lỗ vào âm đạo.
+
+Mục 2.2: Vú 
+Câu 41. Dấu hiệu da bị "lõm" hoặc "co kéo" trong ung thư vú là do sự xâm lấn và xơ hóa của khối u vào cấu trúc nào?
+A. Các ống dẫn sữa.
+B. Các thùy tuyến sữa.
+C. Các dây chằng treo vú (dây chằng Cooper).
+D. Lớp mỡ sau vú.
+Đáp án: C
+Giải thích: Tuyến vú được nâng đỡ và định hình bởi các dây chằng treo vú (còn gọi là dây chằng Cooper). Đây là những dải mô sợi chạy từ lớp mạc sâu của vú ra đến da. Khi một khối u ác tính phát triển, nó có thể xâm lấn vào các dây chằng này, gây ra phản ứng xơ hóa làm cho chúng bị co ngắn lại. Sự co kéo này sẽ kéo da ở phía trên vào, tạo ra dấu hiệu lõm da, một dấu hiệu lâm sàng quan trọng của ung thư vú.
+
+Câu 42. Khoảng 75% bạch huyết của vú được dẫn lưu về nhóm hạch bạch huyết nào?
+A. Hạch ngực trong (cạnh xương ức).
+B. Hạch nách.
+C. Hạch trên đòn.
+D. Hạch gian sườn.
+Đáp án: B
+Giải thích: Hệ thống bạch huyết của vú rất phong phú và có vai trò quan trọng trong sự di căn của ung thư vú. Đường dẫn lưu chính và quan trọng nhất là về các hạch bạch huyết ở vùng nách cùng bên, chiếm khoảng 75% tổng lượng bạch huyết. Đây là lý do tại sao việc đánh giá tình trạng hạch nách (khám lâm sàng, siêu âm, sinh thiết hạch lính gác) là một bước không thể thiếu trong chẩn đoán và xác định giai đoạn ung thư vú.
+
+Câu 43. Khi thực hiện rạch da để trích áp xe vú, đường rạch nên đi theo hướng nào để tránh làm tổn thương nhiều ống dẫn sữa?
+A. Hướng nan hoa (hướng tâm, từ ngoại vi vào núm vú).
+B. Hướng vòng tròn (song song với quầng vú).
+C. Hướng dọc.
+D. Hướng ngang.
+Đáp án: A
+Giải thích: Các ống dẫn sữa của các thùy tuyến vú chạy theo hình nan hoa, hội tụ từ khắp các vùng của vú về phía núm vú. Để giảm thiểu nguy cơ cắt đứt nhiều ống dẫn sữa, gây ảnh hưởng đến chức năng tiết sữa sau này, nguyên tắc phẫu thuật là đường rạch da nên song song với hướng đi của các ống này, tức là rạch theo hướng nan hoa (hướng tâm).
+
+Câu 44. Các hạt Montgomery là gì?
+A. Các lỗ của ống tiết sữa trên núm vú.
+B. Các đầu tận của thần kinh cảm giác ở quầng vú.
+C. Các tuyến bã bị phì đại nổi lên trên bề mặt quầng vú.
+D. Các nang sữa nhỏ bị tắc.
+Đáp án: C
+Giải thích: Trên bề mặt của quầng vú có nhiều cục nhỏ nổi lên. Đây chính là các tuyến bã đã được biến đổi, gọi là các hạt hay củ Montgomery. Các tuyến này tiết ra một chất nhờn giúp bảo vệ và bôi trơn da vùng núm vú và quầng vú. Chúng trở nên to và rõ hơn trong thời kỳ mang thai và cho con bú.
+
+Câu 45. Vú nằm trên thành ngực trước, phủ lên các cơ nào?
+A. Cơ gian sườn và cơ hoành.
+B. Cơ ngực lớn và cơ ngực bé.
+C. Cơ răng trước và cơ lưng rộng.
+D. Cơ thẳng bụng và cơ chéo bụng ngoài.
+Đáp án: B
+Giải thích: Vú nằm ở thành ngực trước. Phần lớn tuyến vú nằm ngay trên lớp mạc sâu của cơ ngực lớn. Một phần nhỏ ở phía trên ngoài có thể mở rộng ra vùng nách và nằm trên cơ ngực bé và cơ răng trước. Lớp mỡ sau vú là lớp mô liên kết lỏng lẻo ngăn cách tuyến vú với mạc cơ ngực lớn, tạo ra một mặt phẳng trượt giúp vú có thể di động tương đối trên thành ngực.
+
+Câu 46. Nguồn cấp máu động mạch cho vú đến từ các nhánh của:
+A. Động mạch chủ ngực và động mạch gian sườn.
+B. Động mạch dưới đòn và động mạch nách.
+C. Động mạch thân-cổ và động mạch vai trên.
+D. Động mạch hoành trên và động mạch hoành dưới.
+Đáp án: B
+Giải thích: Vú nhận máu từ hai nguồn chính. Các nhánh xuyên của động mạch ngực trong (một nhánh của động mạch dưới đòn) cấp máu cho phần trong của vú. Động mạch ngực ngoài (một nhánh của động mạch nách) cấp máu cho phần ngoài của vú. Ngoài ra còn có các nhánh nhỏ từ động mạch gian sườn.
+
+Câu 47. Lưới tĩnh mạch Haller là gì?
+A. Mạng lưới tĩnh mạch sâu nằm sau tuyến vú.
+B. Mạng lưới tĩnh mạch nông nằm dưới da vú, nổi rõ khi mang thai.
+C. Đám rối tĩnh mạch quanh quầng vú.
+D. Các tĩnh mạch dẫn lưu về tĩnh mạch nách.
+Đáp án: B
+Giải thích: Các tĩnh mạch nông của vú tạo thành một mạng lưới rộng khắp dưới da. Trong thời kỳ mang thai và cho con bú, do sự tăng sinh mạch máu và tăng lưu lượng máu đến vú, mạng lưới tĩnh mạch này giãn to và nổi rõ lên dưới da, được gọi là lưới tĩnh mạch Haller. Đây là một dấu hiệu sinh lý bình thường của sự thay đổi ở vú khi có thai.
+
+Phần III: Thay đổi Giải phẫu khi Mang thai
+Câu 48. "Đoạn dưới tử cung", vị trí thường được chọn để rạch trong mổ lấy thai, được hình thành từ sự giãn rộng và sát nhập của phần nào của tử cung?
+A. Thân tử cung.
+B. Eo tử cung.
+C. Cổ tử cung.
+D. Đáy tử cung.
+Đáp án: B
+Giải thích: Eo tử cung là phần thắt hẹp giữa thân và cổ tử cung. Vào những tháng đầu của thai kỳ, dưới tác dụng của hormone và sự lớn lên của thai, eo tử cung dần dần mềm ra, giãn rộng và sát nhập vào phần dưới của thân tử cung để tạo thành một đoạn mới gọi là "đoạn dưới tử cung". Đoạn này mỏng hơn, ít mạch máu hơn và ít co bóp hơn so với thân tử cung, do đó là vị trí lý tưởng để rạch trong phẫu thuật mổ lấy thai.
+
+Câu 49. Lý do chính khiến vết mổ ở đoạn dưới tử cung an toàn hơn và ít có nguy cơ vỡ trong các lần mang thai sau so với vết mổ ở thân tử cung là gì?
+A. Đoạn dưới có nhiều sợi cơ dọc hơn.
+B. Đoạn dưới ít mạch máu hơn và có thành cơ mỏng, ít co bóp hơn.
+C. Đoạn dưới được phúc mạc che phủ hoàn toàn.
+D. Đoạn dưới liền sẹo nhanh hơn do có nhiều collagen.
+Đáp án: B
+Giải thích: Đoạn dưới tử cung có những đặc điểm giải phẫu và sinh lý thuận lợi cho phẫu thuật. Nó có ít mạch máu hơn so với phần thân tử cung (phần trên), do đó khi rạch sẽ ít chảy máu hơn. Quan trọng hơn, thành cơ của đoạn dưới mỏng và có tính co bóp kém hơn nhiều so với phần thân tử cung, vốn là "động cơ" chính của các cơn co chuyển dạ. Do đó, vết sẹo ở đoạn dưới sẽ ít bị căng giãn và có nguy cơ vỡ thấp hơn đáng kể trong các lần chuyển dạ sau này.
+
+Câu 50. Vào khoảng tuần thứ 20 của thai kỳ, đáy tử cung thường có thể sờ thấy ở ngang mức mốc giải phẫu nào trên thành bụng?
+A. Ngay trên khớp mu.
+B. Giữa khớp mu và rốn.
+C. Ngang mức rốn.
+D. Ngang mức mũi ức.
+Đáp án: C
+Giải thích: Sự lớn lên của tử cung trong thai kỳ tuân theo một quy luật tương đối ổn định. Việc đo chiều cao đáy tử cung và đối chiếu với các mốc giải phẫu trên thành bụng là một phương pháp lâm sàng đơn giản để ước tính tuổi thai. Vào tuần thứ 12, đáy tử cung có thể sờ thấy ngay trên khớp mu. Vào khoảng tuần thứ 20 (khoảng giữa thai kỳ), đáy tử cung lên đến ngang mức rốn. Vào tuần thứ 36, đáy tử cung đạt mức cao nhất là mũi ức.
+
+Câu 51. Một phụ nữ mang thai ở tam cá nguyệt thứ ba cảm thấy chóng mặt, buồn nôn khi nằm ngửa, các triệu chứng này giảm đi khi nằm nghiêng sang trái. Hiện tượng này được giải thích do tử cung mang thai chèn ép vào cấu trúc mạch máu nào?
+A. Động mạch chủ bụng.
+B. Tĩnh mạch chủ dưới.
+C. Động mạch thận.
+D. Tĩnh mạch cửa.
+Đáp án: B
+Giải thích: Khi phụ nữ mang thai ở giai đoạn cuối nằm ngửa, tử cung lớn và nặng có thể đè lên các mạch máu lớn nằm ở thành bụng sau. Sự chèn ép lên tĩnh mạch chủ dưới làm cản trở lượng máu tĩnh mạch trở về tim, dẫn đến giảm cung lượng tim, tụt huyết áp và gây ra các triệu chứng như chóng mặt, buồn nôn, mệt lả (hội chứng tụt huyết áp tư thế nằm ngửa). Nằm nghiêng sang trái sẽ làm tử cung lệch khỏi tĩnh mạch chủ dưới, giúp giải phóng chèn ép và phục hồi tuần hoàn.
+
+Câu 52. Trong giai đoạn cuối của thai kỳ, vị trí của ruột thừa có xu hướng thay đổi như thế nào?
+A. Bị đẩy xuống thấp hơn trong hố chậu.
+B. Bị đẩy vào giữa, ra sau tử cung.
+C. Bị đẩy lên trên và sang bên (ra ngoài).
+D. Không thay đổi vị trí.
+Đáp án: C
+Giải thích: Do tử cung mở rộng, các cơ quan trong ổ bụng bị đẩy đi. Manh tràng và ruột thừa bị đẩy từ vị trí thông thường ở hố chậu phải lên trên và ra phía ngoài (sang bên). Sự thay đổi vị trí này làm cho việc chẩn đoán viêm ruột thừa ở phụ nữ mang thai trở nên khó khăn hơn, vì điểm đau có thể không còn ở vị trí McBurney điển hình mà có thể cao hơn, thậm chí ở vùng hạ sườn phải.
+
+Câu 53. Dấu hiệu Chadwick ở âm đạo khi mang thai (niêm mạc có màu tím nhạt) là do hiện tượng sinh lý nào?
+A. Tăng sắc tố melanin.
+B. Phù nề mô liên kết.
+C. Tăng sinh mạch máu và xung huyết.
+D. Thay đổi độ pH của âm đạo.
+Đáp án: C
+Giải thích: Trong thai kỳ, dưới tác dụng của hormone, có sự gia tăng đáng kể lượng máu đến các cơ quan sinh dục. Hiện tượng tăng sinh mạch máu và xung huyết (tăng ứ máu) ở vùng âm hộ và âm đạo làm cho niêm mạc âm đạo có màu tím sẫm hoặc tím nhạt thay vì màu hồng như bình thường. Đây là một trong những dấu hiệu sớm của thai kỳ, được gọi là dấu hiệu Chadwick.
+
+Câu 54. Nút nhầy cổ tử cung được hình thành ngay sau khi thụ thai có chức năng chính là gì?
+A. Cung cấp dinh dưỡng cho phôi.
+B. Giúp cổ tử cung đóng kín và ngăn ngừa nhiễm trùng ngược dòng.
+C. Kích thích cổ tử cung mềm ra khi chuyển dạ.
+D. Là nguồn sản xuất hormone progesterone.
+Đáp án: B
+Giải thích: Ngay sau khi thụ thai, dưới tác dụng của progesterone, chất nhầy do các tuyến ở ống cổ tử cung tiết ra sẽ trở nên đặc lại, tạo thành một cái nút đặc và dai, bít chặt lấy ống cổ tử cung. Nút nhầy này hoạt động như một hàng rào cơ học, giúp bảo vệ buồng ối và thai nhi khỏi sự xâm nhập của vi khuẩn từ âm đạo, ngăn ngừa nguy cơ nhiễm trùng ối và sinh non.
+
+Câu 55. Sự thay đổi nào ở hệ thống xương khớp chậu hông giúp tăng đường kính khung chậu trong thai kỳ?
+A. Cốt hóa sớm khớp mu.
+B. Dính khớp cùng - chậu.
+C. Mềm và tăng tính vận động của khớp mu và khớp cùng - chậu.
+D. Dày lên của xương cánh chậu.
+Đáp án: C
+Giải thích: Các hormone trong thai kỳ, đặc biệt là relaxin, có tác dụng làm mềm các dây chằng của khớp mu và khớp cùng - chậu. Điều này làm tăng tính di động của các khớp này, cho phép khung chậu có thể giãn nở nhẹ trong quá trình chuyển dạ, làm tăng các đường kính của eo chậu, tạo điều kiện thuận lợi cho thai nhi đi qua. Tác dụng phụ của sự mềm khớp này là có thể gây mất vững chậu hông và đau khớp mu.
+
+Câu 56. Trong thai kỳ, cơ hoành bị đẩy lên cao khoảng bao nhiêu cm?
+A. 1 cm.
+B. 2 cm.
+C. 4 cm.
+D. 6 cm.
+Đáp án: C
+Giải thích: Khi tử cung lớn lên, nó chiếm không gian trong ổ bụng và đẩy các cơ quan khác, bao gồm cả cơ hoành lên trên. Vào cuối thai kỳ, cơ hoành có thể bị đẩy lên cao tới 4 cm. Để bù lại sự giảm chiều cao của lồng ngực, đường kính ngang của lồng ngực sẽ tăng lên. Sự thay đổi này có thể gây ra cảm giác khó thở hoặc hụt hơi ở phụ nữ mang thai.
+
+Câu 57. Sự gia tăng kích thước của tử cung trong thai kỳ chủ yếu là do:
+A. Sự tăng sinh số lượng tế bào cơ trơn.
+B. Sự phì đại của các tế bào cơ trơn hiện có và tăng tưới máu.
+C. Sự lắng đọng của mô mỡ trong thành tử cung.
+D. Sự tích tụ của nước ối trong thành tử cung.
+Đáp án: B
+Giải thích: Trọng lượng tử cung tăng từ khoảng 50g lên đến 1kg vào cuối thai kỳ. Sự gia tăng khổng lồ này không phải do sinh thêm tế bào cơ mới, mà chủ yếu là do sự phì đại (tăng kích thước) của các sợi cơ trơn đã có sẵn. Bên cạnh đó, sự tăng trưởng của hệ thống mạch máu và sự giữ nước trong mô cơ tử cung cũng đóng góp một phần quan trọng vào sự gia tăng trọng lượng này.
+
+Câu 58. Tại sao hiện tượng rụng trứng và kinh nguyệt không xảy ra trong suốt thai kỳ?
+A. Do tử cung bị bít kín bởi nút nhầy.
+B. Do nồng độ estrogen và progesterone cao từ hoàng thể thai nghén và nhau thai.
+C. Do buồng trứng bị đẩy lên cao và ra khỏi vị trí bình thường.
+D. Do sự chèn ép của tử cung lên buồng trứng.
+Đáp án: B
+Giải thích: Trong những tháng đầu, hoàng thể thai nghén (hình thành từ nang trứng sau phóng noãn) tiết ra nồng độ cao progesterone và estrogen. Sau đó, nhau thai sẽ đảm nhận vai trò này. Nồng độ cao liên tục của hai hormone này có tác dụng ức chế ngược lên tuyến yên và vùng dưới đồi, ngăn cản sự tiết FSH và LH, do đó không có nang noãn mới nào phát triển và chín, không có hiện tượng rụng trứng. Nội mạc tử cung cũng được duy trì ổn định để nuôi dưỡng thai, nên không có hiện tượng bong ra gây kinh nguyệt.
+
+Câu 59. Chiều dài cổ tử cung ngắn trong thai kỳ là một yếu tố nguy cơ của tình trạng nào?
+A. Thai to.
+B. Đa ối.
+C. Sinh non.
+D. Nhau tiền đạo.
+Đáp án: C
+Giải thích: Cổ tử cung bình thường trong thai kỳ là một cấu trúc tương đối cứng và dài, có vai trò như một "cái cổng" đóng kín để giữ thai nhi trong tử cung. Nếu cổ tử cung bị ngắn lại sớm hoặc ngắn hơn bình thường, khả năng giữ thai của nó sẽ bị suy yếu, làm tăng đáng kể nguy cơ chuyển dạ và sinh non. Siêu âm đo chiều dài cổ tử cung qua ngả âm đạo là một phương pháp quan trọng để sàng lọc và tiên lượng nguy cơ này.
+
+Câu 60. Các vết rạn da xuất hiện trên bụng khi mang thai là kết quả của sự kết hợp giữa hai yếu tố nào?
+A. Tăng cân và giảm collagen.
+B. Giãn da và thay đổi nội tiết tố.
+C. Mất nước và tăng áp lực trong ổ bụng.
+D. Thiếu vitamin và da khô.
+Đáp án: B
+Giải thích: Các vết rạn da là do sự căng giãn quá mức của da vùng bụng (do tử cung lớn nhanh) kết hợp với những thay đổi về nội tiết tố trong thai kỳ. Các hormone này có thể ảnh hưởng đến cấu trúc của mô liên kết dưới da, làm giảm sức bền của các sợi collagen và elastin, khiến chúng dễ bị đứt gãy khi da bị kéo căng, tạo thành các vết rạn.
+
+Câu 61. Sự thay đổi nào ở tử cung là dấu hiệu Noble?
+A. Tử cung có hình cầu trong ba tháng đầu.
+B. Cực dưới tử cung phình to, có thể sờ thấy qua túi cùng bên âm đạo.
+C. Cổ tử cung mềm ra.
+D. Tử cung co cứng lại khi sờ nắn.
+Đáp án: B
+Giải thích: Trong ba tháng đầu của thai kỳ, tử cung có hình cầu và cực dưới của nó (vùng eo tử cung) phình to ra. Khi thăm khám qua đường âm đạo, bác sĩ có thể đặt ngón tay vào túi cùng bên (vòm âm đạo bên) và cảm nhận được sự phình to, mềm mại này của cực dưới tử cung. Đây được gọi là dấu hiệu Noble, một trong những dấu hiệu sớm của thai kỳ.
+
+Câu 62. Trong thai kỳ, các dây chằng tròn của tử cung thay đổi như thế nào?
+A. Teo nhỏ lại.
+B. Trở nên phì đại và căng ra.
+C. Hợp nhất với dây chằng rộng.
+D. Chuyển thành mô sợi hoàn toàn.
+Đáp án: B
+Giải thích: Khi tử cung lớn lên và được đẩy lên trên, các dây chằng tròn, vốn có chức năng giữ tử cung ở tư thế ngả trước, sẽ bị kéo căng và phì đại ra. Chúng trở nên dày hơn, dài hơn và có thể gây ra cảm giác đau nhói hoặc căng tức ở vùng bẹn hai bên, đặc biệt khi thai phụ thay đổi tư thế đột ngột. Đây là một hiện tượng sinh lý bình thường.
+
+Câu 63. Sự giãn nhẹ của niệu quản trong thai kỳ (ứ nước thận sinh lý) là do tác dụng của hormone nào?
+A. Estrogen.
+B. Progesterone.
+C. Relaxin.
+D. hCG.
+Đáp án: B
+Giải thích: Mặc dù sự chèn ép cơ học của tử cung lên niệu quản có đóng góp vào tình trạng ứ nước thận ở giai đoạn cuối thai kỳ, nhưng sự giãn niệu quản xảy ra khá sớm và là do tác dụng của progesterone. Progesterone có tác dụng làm giãn cơ trơn trên toàn cơ thể, bao gồm cả cơ trơn của thành niệu quản. Điều này làm giảm nhu động của niệu quản và gây ra tình trạng giãn nhẹ, được coi là một thay đổi sinh lý bình thường.
+
+Câu 64. Tại sao trục của tử cung mang thai thường bị lệch hoặc xoay sang phải?
+A. Do gan nằm ở bên phải.
+B. Do sự hiện diện của đại tràng sigma ở bên trái.
+C. Do dây chằng tròn bên phải khỏe hơn.
+D. Do động mạch chủ nằm bên trái cột sống.
+Đáp án: B
+Giải thích: Đại tràng sigma là một đoạn ruột tương đối cố định, nằm ở vùng hố chậu trái. Khi tử cung lớn lên, sự hiện diện của đại tràng sigma ở bên trái sẽ chiếm không gian và đẩy tử cung lệch sang phía đối diện, tức là sang bên phải. Hiện tượng xoay phải này là một đặc điểm quan trọng cần lưu ý trong phẫu thuật mổ lấy thai để tránh cắt nhầm vào các mạch máu tử cung ở bờ bên trái.
+
+Câu 65. Sau khi sinh, buồng trứng có xu hướng trở lại vị trí giải phẫu ban đầu trong hố buồng trứng không?
+A. Có, chúng luôn trở lại vị trí cũ.
+B. Có, nhưng chỉ sau lần sinh đầu tiên.
+C. Phần lớn không trở lại vị trí giải phẫu sau lần sinh đầu.
+D. Chúng teo nhỏ lại và dính vào thành chậu.
+Đáp án: C
+Giải thích: Trong thai kỳ, buồng trứng và các dây chằng của nó bị đẩy lên cao và ra ngoài. Sau khi sinh, mặc dù tử cung co nhỏ lại, các dây chằng đã bị giãn ra và thường không phục hồi hoàn toàn. Do đó, buồng trứng thường không trở lại chính xác vị trí giải phẫu ban đầu của nó trong hố buồng trứng mà có thể nằm ở một vị trí thấp hơn hoặc di động hơn.
+
+Phần IV: Các Tình huống Lâm sàng
+Câu 66. (Tình huống 1: Một bệnh nhân nữ 48 tuổi, được chẩn đoán u xơ tử cung lớn, có chỉ định phẫu thuật cắt bỏ tử cung toàn phần đường bụng.) Trong quá trình phẫu thuật, khi phẫu thuật viên tiến hành kẹp và cắt động mạch tử cung ở hai bên, cấu trúc nào sau đây có nguy cơ bị tổn thương cao nhất do nằm rất gần với động mạch?
+A. Trực tràng.
+B. Buồng trứng.
+C. Niệu quản.
+D. Dây chằng tròn.
+Đáp án: C
+Giải thích: Đây là một kiến thức giải phẫu ứng dụng cực kỳ quan trọng trong phẫu thuật phụ khoa. Động mạch tử cung bắt chéo phía trước niệu quản ở vị trí cách bờ bên cổ tử cung khoảng 1.5 cm. Sự gần gũi này tạo ra một "vùng nguy hiểm", nơi niệu quản rất dễ bị tổn thương (kẹp, thắt, cắt) khi phẫu thuật viên thực hiện thao tác cầm máu bằng cách kẹp động mạch tử cung.
+
+Câu 67. (Tình huống 1: Một bệnh nhân nữ 48 tuổi, được chẩn đoán u xơ tử cung lớn, có chỉ định phẫu thuật cắt bỏ tử cung toàn phần đường bụng.) Để giảm thiểu nguy cơ tổn thương cấu trúc trên, phẫu thuật viên cần xác định mối liên quan giải phẫu chính xác. Mô tả nào sau đây là đúng nhất về mối liên quan này ở gần cổ tử cung?
+A. Động mạch tử cung chạy sau niệu quản.
+B. Động mạch tử cung chạy trước niệu quản.
+C. Động mạch tử cung chạy dưới niệu quản.
+D. Động mạch tử cung và niệu quản không bắt chéo nhau.
+Đáp án: B
+Giải thích: Mối liên quan không gian chính xác là động mạch tử cung bắt chéo PHÍA TRƯỚC niệu quản. Có một câu nói kinh điển trong giới phẫu thuật để ghi nhớ điều này là (Nước chảy dưới cầu), trong đó "nước" là nước tiểu trong niệu quản và "cầu" là động mạch tử cung. Việc nắm vững nguyên tắc này là bắt buộc để thực hiện phẫu thuật an toàn.
+
+Câu 68. (Tình huống 2: Một phụ nữ 25 tuổi đến phòng cấp cứu vì đau bụng dưới dữ dội, trễ kinh 2 tuần và xét nghiệm beta-hCG dương tính. Siêu âm qua ngả âm đạo không thấy túi thai trong buồng tử cung nhưng có một khối cạnh buồng trứng phải, nghi ngờ chửa ngoài tử cung.) Vị trí thường gặp nhất của chửa ngoài tử cung là ở đoạn nào của vòi tử cung?
+A. Đoạn nội thành.
+B. Đoạn eo.
+C. Đoạn bóng.
+D. Đoạn phễu.
+Đáp án: C
+Giải thích: Đoạn bóng là nơi rộng nhất và là nơi thụ tinh thường xảy ra. Nếu có bất kỳ sự cản trở nào trên đường di chuyển của phôi về buồng tử cung, phôi có nhiều khả năng bị kẹt lại và làm tổ ngay tại đoạn bóng. Do đó, đây là vị trí phổ biến nhất của thai ngoài tử cung, chiếm tỷ lệ lớn các trường hợp.
+
+Câu 69. (Tình huống 2: Một phụ nữ 25 tuổi đến phòng cấp cứu vì đau bụng dưới dữ dội, trễ kinh 2 tuần và xét nghiệm beta-hCG dương tính. Siêu âm qua ngả âm đạo không thấy túi thai trong buồng tử cung nhưng có một khối cạnh buồng trứng phải, nghi ngờ chửa ngoài tử cung.) Tổn thương hoặc rối loạn chức năng của loại tế bào nào trong niêm mạc vòi tử cung là yếu tố nguy cơ chính dẫn đến tình trạng này?
+A. Tế bào cơ trơn.
+B. Tế bào tiết.
+C. Tế bào lông.
+D. Tế bào biểu mô vảy.
+Đáp án: C
+Giải thích: Niêm mạc vòi tử cung được lót bởi các tế bào lông và tế bào tiết. Chức năng chính của tế bào lông là tạo ra một dòng chảy liên tục để đẩy phôi di chuyển về phía tử cung. Các bệnh viêm nhiễm vùng chậu (PID), đặc biệt là do Chlamydia, có thể phá hủy các tế bào lông này, làm suy giảm hoặc mất chức năng vận chuyển. Khi đó, phôi không thể di chuyển về đúng vị trí và buộc phải làm tổ ngay tại vòi, gây ra chửa ngoài tử cung.
+
+Câu 70. (Tình huống 3: Một bệnh nhân nữ 60 tuổi được chẩn đoán ung thư nội mạc tử cung. Khi khám lâm sàng, bác sĩ phát hiện một hạch cứng, nhỏ ở vùng bẹn trái.) Sự xuất hiện của hạch bẹn trong trường hợp này có thể được giải thích bằng sự di căn của tế bào ung thư theo đường bạch huyết của cấu trúc giải phẫu nào?
+A. Dây chằng tử cung - cùng.
+B. Dây chằng rộng.
+C. Dây chằng tròn.
+D. Động mạch tử cung.
+Đáp án: C
+Giải thích: Thông thường, ung thư thân tử cung di căn đến các hạch trong chậu hông và cạnh động mạch chủ. Tuy nhiên, có một đường dẫn lưu bạch huyết đặc biệt từ vùng sừng tử cung đi theo dây chằng tròn, qua ống bẹn và đổ vào các hạch bẹn nông. Do đó, nếu khối u nằm ở gần sừng tử cung, nó có thể di căn theo con đường này và gây ra hạch bẹn. Đây là một ví dụ điển hình về việc kiến thức giải phẫu giúp giải thích các biểu hiện lâm sàng không điển hình.
+
+Câu 71. (Tình huống 3: Một bệnh nhân nữ 60 tuổi được chẩn đoán ung thư nội mạc tử cung. Khi khám lâm sàng, bác sĩ phát hiện một hạch cứng, nhỏ ở vùng bẹn trái.) Ngoài hạch bẹn, ung thư từ đáy và thân tử cung thường di căn đến nhóm hạch nào sau đây?
+A. Hạch nách và hạch trên đòn.
+B. Hạch chậu trong, hạch chậu ngoài và hạch bịt.
+C. Chỉ có hạch bẹn sâu.
+D. Hạch mạc treo tràng trên.
+Đáp án: B
+Giải thích: Các đường dẫn lưu bạch huyết chính của thân và đáy tử cung đi theo các mạch máu lớn trong chậu hông. Bạch huyết từ đây sẽ đổ về các nhóm hạch chính nằm dọc theo các mạch máu này, bao gồm nhóm hạch chậu trong, nhóm hạch chậu ngoài và nhóm hạch bịt (nằm trong hố bịt). Một số đường từ đáy tử cung có thể đi lên cao hơn đến các hạch cạnh động mạch chủ.
+
+Câu 72. (Tình huống 4: Một phụ nữ mang thai 36 tuần đến khám vì cảm thấy khó thở khi gắng sức nhẹ, đi tiểu rất nhiều lần trong ngày và hay bị ợ nóng sau ăn.) Tình trạng khó thở của bệnh nhân có khả năng cao nhất là do sự thay đổi giải phẫu nào?
+A. Giảm sản xuất surfactant trong phổi.
+B. Tử cung chèn ép vào tim.
+C. Cơ hoành bị đẩy lên cao do tử cung lớn.
+D. Tăng áp lực trong động mạch phổi.
+Đáp án: C
+Giải thích: Ở giai đoạn cuối thai kỳ, tử cung rất lớn chiếm phần lớn ổ bụng và đẩy các cơ quan lên trên, bao gồm cả cơ hoành. Cơ hoành có thể bị đẩy lên cao tới 4 cm, làm giảm thể tích của lồng ngực và hạn chế sự giãn nở của phổi. Điều này dẫn đến cảm giác khó thở hoặc hụt hơi, đặc biệt là khi nằm hoặc gắng sức.
+
+Câu 73. (Tình huống 4: Một phụ nữ mang thai 36 tuần đến khám vì cảm thấy khó thở khi gắng sức nhẹ, đi tiểu rất nhiều lần trong ngày và hay bị ợ nóng sau ăn.) Triệu chứng đi tiểu nhiều lần (tiểu rắt) ở giai đoạn cuối thai kỳ được giải thích chủ yếu do:
+A. Tăng sản xuất nước tiểu do thay đổi chức năng thận.
+B. Tử cung lớn chèn ép vào bàng quang, làm giảm dung tích chứa của bàng quang.
+C. Kích thích của hormone hCG lên bàng quang.
+D. Nhiễm trùng đường tiết niệu.
+Đáp án: B
+Giải thích: Tử cung nằm ngay sau và đè lên bàng quang. Khi tử cung mang thai lớn lên, đặc biệt là ở tam cá nguyệt thứ nhất và thứ ba, nó sẽ chèn ép trực tiếp vào bàng quang. Sự chèn ép này làm giảm đáng kể dung tích hiệu dụng của bàng quang, khiến bàng quang nhanh đầy và gây ra cảm giác muốn đi tiểu liên tục, mặc dù lượng nước tiểu mỗi lần có thể rất ít.
+
+Câu 74. (Tình huống 4: Một phụ nữ mang thai 36 tuần đến khám vì cảm thấy khó thở khi gắng sức nhẹ, đi tiểu rất nhiều lần trong ngày và hay bị ợ nóng sau ăn.) Hiện tượng ợ nóng cũng thường gặp ở phụ nữ mang thai. Ngoài tác dụng làm giãn cơ thắt thực quản dưới của progesterone, yếu tố cơ học nào góp phần gây ra triệu chứng này?
+A. Tử cung chèn ép vào gan.
+B. Tử cung chèn ép vào đại tràng.
+C. Tử cung đẩy dạ dày lên cao và thay đổi góc của thực quản.
+D. Tăng nhu động của ruột non.
+Đáp án: C
+Giải thích: Tương tự như cơ hoành, dạ dày cũng bị tử cung đẩy lên cao. Sự thay đổi vị trí này làm thay đổi góc giữa thực quản và dạ dày, kết hợp với áp lực trong ổ bụng tăng cao và tác dụng làm giãn cơ thắt thực quản dưới của progesterone, tạo điều kiện cho acid từ dạ dày dễ dàng trào ngược lên thực quản, gây ra cảm giác nóng rát sau xương ức (ợ nóng).
+
+Câu 75. (Tình huống 5: Một phụ nữ 30 tuổi, sinh con lần đầu qua ngả âm đạo, có thực hiện thủ thuật cắt tầng sinh môn.) Thủ thuật cắt tầng sinh môn thường được thực hiện ở vị trí nào của âm hộ?
+A. Mép môi trước.
+B. Bao âm vật.
+C. Mép môi sau (đáy chậu phụ khoa).
+D. Rãnh liên môi.
+Đáp án: C
+Giải thích: Vị trí giữa mép sau của hai môi lớn và lỗ hậu môn được gọi là thể đáy chậu, hay đáy chậu sản khoa/phụ khoa. Đây là nơi các cơ của sàn chậu hội tụ. Trong các trường hợp sinh khó, để tránh rách tầng sinh môn phức tạp và không kiểm soát được, bác sĩ có thể chủ động rạch một đường ở vùng này (thường là đường giữa hoặc đường chéo) để mở rộng lối ra cho thai nhi. Vị trí này chính là mép môi sau.
+
+Câu 76. (Tình huống 5: Một phụ nữ 30 tuổi, sinh con lần đầu qua ngả âm đạo, có thực hiện thủ thuật cắt tầng sinh môn.) Khi khám lại sau sinh, bác sĩ nhận thấy lỗ ngoài cổ tử cung của bệnh nhân có hình khe ngang. Đặc điểm này cho thấy điều gì?
+A. Bệnh nhân có nguy cơ cao bị ung thư cổ tử cung.
+B. Đây là dấu hiệu của một tình trạng viêm nhiễm.
+C. Đây là một dấu hiệu bình thường ở người đã sinh con qua đường âm đạo.
+D. Bệnh nhân có tử cung ngả sau.
+Đáp án: C
+Giải thích: Hình dạng của lỗ ngoài cổ tử cung là một dấu hiệu lâm sàng giúp phân biệt người đã sinh con và chưa sinh con. Ở người chưa sinh, lỗ ngoài thường tròn. Sau khi sinh qua ngả âm đạo, cổ tử cung bị nong rộng và rách nhẹ, làm cho lỗ ngoài biến dạng thành hình khe ngang. Đây là một thay đổi giải phẫu hoàn toàn bình thường và không phải là dấu hiệu bệnh lý.
+
+Câu 77. (Tình huống 6: Một bé gái 5 tuổi được mẹ đưa đến khám vì hay bị nhiễm trùng tiểu tái phát. Bác sĩ nghi ngờ có sự kết dính môi âm hộ.) Sự kết dính này thường xảy ra giữa hai cấu trúc nào?
+A. Hai môi lớn.
+B. Hai môi bé.
+C. Môi lớn và môi bé cùng bên.
+D. Môi bé và màng trinh.
+Đáp án: B
+Giải thích: Sự kết dính môi âm hộ là một tình trạng tương đối phổ biến ở các bé gái trước tuổi dậy thì. Nó xảy ra khi hai môi bé dính vào nhau ở đường giữa, có thể che lấp một phần hoặc toàn bộ lỗ âm đạo và lỗ niệu đạo. Tình trạng này được cho là do nồng độ estrogen thấp ở lứa tuổi này.
+
+Câu 78. (Tình huống 6: Một bé gái 5 tuổi được mẹ đưa đến khám vì hay bị nhiễm trùng tiểu tái phát. Bác sĩ nghi ngờ có sự kết dính môi âm hộ.) Tình trạng kết dính môi âm hộ có thể dẫn đến nhiễm trùng đường tiết niệu vì lý do gì?
+A. Gây trào ngược nước tiểu vào bàng quang.
+B. Tạo ra một khoang kín nơi nước tiểu bị ứ đọng, tạo điều kiện cho vi khuẩn phát triển.
+C. Gây hẹp lỗ niệu đạo.
+D. Làm thay đổi hệ vi sinh vật bình thường của âm đạo.
+Đáp án: B
+Giải thích: Khi môi bé bị dính, nó có thể tạo ra một "túi" hoặc một khoang ảo phía sau chỗ dính. Nước tiểu có thể bị đọng lại trong khoang này sau khi đi tiểu. Môi trường ẩm ướt và tù đọng này là điều kiện lý tưởng cho vi khuẩn phát triển và sau đó xâm nhập ngược dòng vào niệu đạo, gây ra nhiễm trùng đường tiết niệu.
+
+Câu 79. (Tình huống 7: Một phụ nữ 55 tuổi, mãn kinh, đi khám vì ra máu âm đạo bất thường. Siêu âm cho thấy nội mạc tử cung dày, sinh thiết chẩn đoán ung thư nội mạc tử cung. Bệnh nhân được chỉ định cắt tử cung và hai phần phụ (buồng trứng và vòi tử cung).) Trong phẫu thuật, khi cắt dây chằng treo buồng trứng, phẫu thuật viên cần cẩn thận vì cấu trúc này chứa:
+A. Niệu quản.
+B. Dây chằng tròn.
+C. Động mạch và tĩnh mạch buồng trứng.
+D. Thần kinh thẹn.
+Đáp án: C
+Giải thích: Dây chằng treo buồng trứng là một nếp phúc mạc đi từ thành bên chậu hông đến cực trên của buồng trứng. Nó có vai trò quan trọng vì là đường đi của các mạch máu chính nuôi buồng trứng (động mạch và tĩnh mạch buồng trứng) khi chúng đi từ động mạch chủ bụng/tĩnh mạch chủ dưới xuống chậu hông. Việc kẹp và cắt dây chằng này là một bước thiết yếu để kiểm soát nguồn máu cho buồng trứng trong phẫu thuật.
+
+Câu 80. (Tình huống 7: Một phụ nữ 55 tuổi, mãn kinh, đi khám vì ra máu âm đạo bất thường. Siêu âm cho thấy nội mạc tử cung dày, sinh thiết chẩn đoán ung thư nội mạc tử cung. Bệnh nhân được chỉ định cắt tử cung và hai phần phụ (buồng trứng và vòi tử cung).) Sau phẫu thuật, giải phẫu bệnh của buồng trứng cho thấy bề mặt nhẵn và cấu trúc bên trong chủ yếu là mô sợi, không có nang trứng hay thể vàng. Đặc điểm này phù hợp với tình trạng nào của bệnh nhân?
+A. Tình trạng sau mãn kinh.
+B. Tình trạng viêm buồng trứng mạn tính.
+C. Hội chứng buồng trứng đa nang.
+D. Tình trạng có thai sớm.
+Đáp án: A
+Giải thích: Trước dậy thì và sau mãn kinh, buồng trứng ở trạng thái không hoạt động. Ở phụ nữ sau mãn kinh, do không còn sự kích thích của hormone tuyến yên, các nang trứng không còn phát triển và không có hiện tượng rụng trứng. Buồng trứng teo nhỏ lại đáng kể, bề mặt trở nên nhẵn hơn (do không còn sẹo phóng noãn mới), và cấu trúc bên trong chủ yếu là mô liên kết xơ hóa. Mô tả này hoàn toàn phù hợp với tình trạng mãn kinh của bệnh nhân.
+
+Câu 81. (Tình huống 8: Một phụ nữ 35 tuổi đến khám vì đau và sưng ở vùng âm hộ. Bác sĩ chẩn đoán viêm tuyến Bartholin và chỉ định rạch trích áp xe.) Tuyến Bartholin (tuyến tiền đình lớn) nằm ở vị trí nào?
+A. Ở hai bên của âm vật.
+B. Ở hai bên của lỗ âm đạo, trong vùng môi bé.
+C. Ngay dưới lỗ niệu đạo ngoài.
+D. Trong mô của môi lớn.
+Đáp án: B
+Giải thích: Tuyến tiền đình lớn (Bartholin) là hai tuyến nhỏ, nằm ở hai bên của lỗ âm đạo, ở vị trí khoảng 5 giờ và 7 giờ (nếu coi lỗ âm đạo như mặt đồng hồ). Chúng nằm sâu, tiếp xúc với phần sau của hành tiền đình và được che phủ bởi cơ hành xốp. Ống của chúng đổ vào tiền đình âm đạo, ở rãnh giữa màng trinh và môi bé.
+
+Câu 82. (Tình huống 8: Một phụ nữ 35 tuổi đến khám vì đau và sưng ở vùng âm hộ. Bác sĩ chẩn đoán viêm tuyến Bartholin và chỉ định rạch trích áp xe.) Chức năng chính của tuyến Bartholin là gì?
+A. Sản xuất hormone.
+B. Tiết chất nhờn để bôi trơn khi quan hệ tình dục.
+C. Sản xuất pheromone.
+D. Chống lại nhiễm trùng.
+Đáp án: B
+Giải thích: Tuyến Bartholin là một tuyến ngoại tiết, có chức năng tiết ra một chất dịch nhầy, trong suốt hoặc trắng. Chất dịch này được tiết ra khi có kích thích tình dục, có tác dụng bôi trơn cho tiền đình và lối vào âm đạo, tạo điều kiện thuận lợi cho việc giao hợp.
+
+Câu 83. (Tình huống 9: Một bệnh nhân nữ 65 tuổi được chẩn đoán ung thư âm hộ, tổn thương nằm ở môi lớn bên phải.) Đường di căn bạch huyết đầu tiên và phổ biến nhất của ung thư âm hộ là đến nhóm hạch nào?
+A. Hạch chậu trong.
+B. Hạch cạnh động mạch chủ.
+C. Hạch bẹn nông cùng bên.
+D. Hạch bịt.
+Đáp án: C
+Giải thích: Âm hộ (bao gồm môi lớn, môi bé, âm vật) có hệ thống dẫn lưu bạch huyết phong phú, chủ yếu đổ về các hạch bẹn nông ở cả hai bên (nhưng chủ yếu là cùng bên với tổn thương). Do đó, khi chẩn đoán ung thư âm hộ, việc đánh giá các hạch bẹn là bước quan trọng để xác định giai đoạn bệnh và lập kế hoạch điều trị (phẫu thuật nạo vét hạch hoặc xạ trị).
+
+Câu 84. (Tình huống 9: Một bệnh nhân nữ 65 tuổi được chẩn đoán ung thư âm hộ, tổn thương nằm ở môi lớn bên phải.) Nguồn cấp máu động mạch cho môi lớn chủ yếu đến từ các nhánh của động mạch nào?
+A. Động mạch thẹn trong và động mạch thẹn ngoài.
+B. Động mạch tử cung.
+C. Động mạch buồng trứng.
+D. Động mạch mông trên.
+Đáp án: A
+Giải thích: Môi lớn, là một cấu trúc da và mô mỡ, nhận máu từ hai nguồn chính. Phần trước được cấp máu bởi các nhánh của động mạch thẹn ngoài (nhánh của động mạch đùi). Phần sau được cấp máu bởi các nhánh của động mạch thẹn trong. Việc hiểu rõ nguồn cấp máu này quan trọng trong các phẫu thuật tạo hình hoặc cắt bỏ tổn thương ở vùng âm hộ.
+
+Câu 85. (Tình huống 10: Một phụ nữ mang thai 32 tuần đi khám vì đau thắt lưng bên phải. Siêu âm cho thấy thận phải và niệu quản phải giãn nhẹ.) Tình trạng giãn niệu quản và đài bể thận này, ngoài yếu tố chèn ép cơ học, còn do tác dụng làm giãn cơ trơn của hormone nào?
+A. Prolactin.
+B. Oxytocin.
+C. Progesterone.
+D. Estrogen.
+Đáp án: C
+Giải thích: Progesterone, một hormone có nồng độ rất cao trong thai kỳ, có tác dụng làm giãn cơ trơn trên toàn cơ thể. Tác dụng này ảnh hưởng đến cả cơ trơn của thành niệu quản, làm giảm nhu động và gây ra tình trạng giãn nhẹ. Đây được gọi là tình trạng ứ nước thận sinh lý trong thai kỳ. Nó thường xảy ra ở bên phải nhiều hơn do tử cung có xu hướng xoay phải và chèn ép vào niệu quản phải.
+
+Câu 86. (Tình huống 10: Một phụ nữ mang thai 32 tuần đi khám vì đau thắt lưng bên phải. Siêu âm cho thấy thận phải và niệu quản phải giãn nhẹ.) Tử cung mang thai có thể chèn ép vào niệu quản ở ngang mức nào?
+A. Chỗ nối niệu quản - bể thận.
+B. Chỗ niệu quản bắt chéo động mạch tử cung.
+C. Chỗ niệu quản đổ vào bàng quang.
+D. Eo trên (chỗ niệu quản bắt chéo các mạch chậu).
+Đáp án: D
+Giải thích: Khi tử cung lớn lên và thoát ra khỏi tiểu khung, nó có thể chèn ép vào niệu quản ở vị trí niệu quản đi qua eo trên để vào chậu hông. Tại đây, niệu quản bắt chéo các động mạch chậu và là một điểm hẹp tương đối, dễ bị chèn ép từ bên ngoài. Sự chèn ép này, kết hợp với tác dụng của progesterone, góp phần gây ra tình trạng ứ nước thận.
+
+Câu 87. Trong cấu tạo của buồng trứng, tế bào rốn được tìm thấy trong tủy buồng trứng có đặc điểm tương tự như tế bào nào trong tinh hoàn?
+A. Tế bào Sertoli.
+B. Tế bào Leydig.
+C. Tinh nguyên bào.
+D. Tế bào biểu mô.
+Đáp án: B
+Giải thích: Tủy của rốn buồng trứng chứa một số lượng nhỏ các tế bào rốn. Về mặt mô học và chức năng, chúng có các đặc điểm tương tự như các tế bào kẽ (tế bào Leydig) trong tinh hoàn. Chúng có khả năng sản xuất nội tiết tố androgen (hormone sinh dục nam), mặc dù với số lượng rất nhỏ trong điều kiện bình thường.
+
+Câu 88. Lớp cơ nào của thân tử cung chứa nhiều mạch máu nhất và được gọi là lớp mạch?
+A. Lớp dưới niêm mạc (lớp trong cùng).
+B. Lớp mạch (lớp thứ hai từ trong ra).
+C. Lớp trên mạch (lớp thứ ba từ trong ra).
+D. Lớp dưới thanh mạc (lớp ngoài cùng).
+Đáp án: B
+Giải thích: Cơ tử cung của thân tử cung được mô tả có 4 lớp. Lớp thứ hai từ trong ra, nằm giữa lớp dưới niêm mạc và lớp trên mạch, là lớp dày nhất và chứa rất nhiều các mạch máu lớn (các động mạch cung). Lớp này được gọi là lớp mạch và có vai trò quan trọng trong việc cầm máu sau sinh nhờ cơ chế co thắt các sợi cơ đan chéo để siết chặt các mạch máu.
+
+Câu 89. Các tiểu động mạch xoắn ốc là các nhánh tận của động mạch tử cung, cấp máu cho lớp nào của tử cung?
+A. Lớp cơ tử cung.
+B. Lớp thanh mạc.
+C. Lớp nội mạc tử cung.
+D. Lớp mô cạnh tử cung.
+Đáp án: C
+Giải thích: Các nhánh của động mạch tử cung sau khi đi vào cơ tử cung sẽ cho ra các nhánh tận là các tiểu động mạch xoắn ốc. Các tiểu động mạch này đi vào lớp nội mạc tử cung và rất nhạy cảm với sự thay đổi của hormone sinh dục. Chúng phát triển mạnh mẽ ở nửa sau của chu kỳ kinh nguyệt để nuôi dưỡng nội mạc. Sự co thắt của các tiểu động mạch này vào cuối chu kỳ sẽ gây thiếu máu và hoại tử lớp nội mạc, dẫn đến hành kinh.
+
+Câu 90. "Thể trắng" được tìm thấy trong vỏ buồng trứng là di tích của cấu trúc nào đã thoái hóa?
+A. Nang trứng nguyên thủy.
+B. Nang trứng chín.
+C. Thể vàng.
+D. Nang tịt.
+Đáp án: C
+Giải thích: Sau khi rụng trứng, các tế bào còn lại của nang trứng phát triển thành thể vàng, một cấu trúc nội tiết tạm thời. Nếu không có sự thụ tinh, thể vàng sẽ hoạt động trong khoảng 12-14 ngày rồi bị thoái hóa. Quá trình thoái hóa này để lại một vết sẹo mô liên kết màu trắng trên bề mặt buồng trứng, được gọi là thể trắng.
+
+Câu 91. Trong tư thế đứng, âm đạo tạo với mặt phẳng ngang một góc khoảng bao nhiêu?
+A. 10−20∘.
+B. 30−40∘.
+C. 60−70∘.
+D. 90−100∘.
+Đáp án: C
+Giải thích: Ở tư thế đứng thẳng, âm đạo không phải là một ống thẳng đứng mà chạy chếch lên trên và ra sau. Trục của nó tạo với mặt phẳng nằm ngang một góc khoảng 60−70∘. Hướng đi này, kết hợp với tư thế ngả trước của tử cung, giúp giảm áp lực lên sàn chậu.
+
+Câu 92. Phần nào của vòm âm đạo sâu nhất và có liên quan với túi cùng trực tràng - tử cung?
+A. Phần trước.
+B. Hai phần bên.
+C. Phần sau.
+D. Tất cả các phần đều sâu như nhau.
+Đáp án: C
+Giải thích: Do đường bám của âm đạo vào cổ tử cung là một đường chếch (thấp ở phía trước, cao ở phía sau), nên vòm âm đạo sau sâu hơn đáng kể so với vòm trước và hai vòm bên. Chính sự sâu này tạo ra mối liên quan trực tiếp và quan trọng giữa vòm sau với túi cùng trực tràng - tử cung, cho phép các can thiệp y khoa qua ngả âm đạo vào khoang phúc mạc.
+
+Câu 93. Cơ nào sau đây bao quanh lỗ dưới của âm đạo và hoạt động như một cơ thắt?
+A. Cơ ngồi hang.
+B. Cơ ngang đáy chậu nông.
+C. Cơ hành xốp.
+D. Cơ nâng hậu môn.
+Đáp án: C
+Giải thích: Các thớ của cơ hành xốp chạy dọc hai bên của tiền đình và lỗ âm đạo. Các thớ cơ này bao quanh lỗ dưới của âm đạo và có thể co lại, hoạt động như một cơ thắt, giúp làm hẹp lối vào âm đạo.
+
+Câu 94. Thân âm vật được cấu tạo bởi hai cấu trúc nào?
+A. Hai vật xốp.
+B. Hai vật hang.
+C. Một vật hang và một vật xốp.
+D. Hai trụ âm vật.
+Đáp án: B
+Giải thích: Thân của âm vật, phần chính có thể sờ thấy được, được cấu tạo bởi hai vật hang nằm cạnh nhau và được ngăn cách bởi một vách không hoàn chỉnh. Hai vật hang này được cấu tạo bởi mô cương và là cấu trúc chính giúp âm vật cương lên khi có kích thích.
+
+Câu 95. Trong thời kỳ mang thai, trọng lượng của tử cung tăng từ khoảng 50g lên đến bao nhiêu ở tháng cuối?
+A. 200 g.
+B. 500 g.
+C. 1 kg.
+D. 2 kg.
+Đáp án: C
+Giải thích: Tử cung trải qua một sự thay đổi kích thước và trọng lượng đáng kinh ngạc trong thai kỳ. Từ một cơ quan nhỏ nặng khoảng 50-70g ở trạng thái không mang thai, nó phát triển để chứa đựng thai nhi, nhau thai và nước ối, đạt trọng lượng khoảng 1000g (1 kg) vào cuối thai kỳ.
+
+Câu 96. Sự phân tách của hai cơ thẳng bụng ở phụ nữ mang thai nhiều lần được gọi là gì?
+A. Thoát vị rốn.
+B. Sa thành bụng.
+C. Diastasis recti.
+D. Rạn da.
+Đáp án: C
+Giải thích: Ở phụ nữ đã sinh đẻ nhiều lần, áp lực liên tục của tử cung lớn có thể làm cho đường trắng, dải mô liên kết nối hai cơ thẳng bụng ở đường giữa, bị giãn ra. Điều này gây ra sự phân tách giữa cơ thẳng bụng phải và trái, một tình trạng được gọi là "diastasis recti" trong y văn quốc tế. Nó có thể làm cho đáy tử cung nhô ra trước nhiều hơn.
+
+Câu 97. Bạch huyết của âm vật chủ yếu dẫn lưu đến nhóm hạch nào?
+A. Hạch bẹn nông.
+B. Hạch bẹn sâu hoặc các hạch chậu.
+C. Hạch cạnh động mạch chủ.
+D. Hạch cùng.
+Đáp án: B
+Giải thích: Không giống như da của âm hộ dẫn lưu về hạch bẹn nông, bạch huyết từ các cấu trúc sâu hơn như âm vật có đường dẫn lưu khác. Bạch huyết từ âm vật có thể đổ về các hạch bẹn sâu hoặc đi thẳng vào trong chậu hông để đổ vào các hạch chậu. Điều này có ý nghĩa trong việc đánh giá di căn của ung thư âm vật.
+
+Câu 98. Tua buồng trứng là một tua vòi đặc biệt vì nó:
+A. Là tua ngắn nhất.
+B. Không có biểu mô lông.
+C. Dài hơn các tua khác và gắn vào đầu vòi của buồng trứng.
+D. Có khả năng tiết ra hormone.
+Đáp án: C
+Giải thích: Trong số các tua vòi ở đầu phễu, có một tua dài hơn và có rãnh sâu hơn các tua khác. Tua này gắn trực tiếp vào đầu vòi (cực trên) của buồng trứng và được gọi là tua buồng trứng. Sự kết nối trực tiếp này giúp định hướng phễu vòi về phía buồng trứng và tối ưu hóa khả năng bắt noãn sau khi phóng noãn.
+
+Câu 99. Sự thay đổi nào sau đây KHÔNG phải là đặc điểm của cổ tử cung khi có thai?
+A. Mềm dần ra.
+B. Có màu tím nhạt (dấu hiệu Chadwick).
+C. Chất nhầy ống cổ tử cung loãng ra.
+D. Hình thành nút nhầy bít chặt ống cổ tử cung.
+Đáp án: C
+Giải thích: Khi có thai, cổ tử cung trải qua nhiều thay đổi: nó mềm ra, có màu tím do xung huyết, và chất nhầy trong ống cổ tử cung đặc lại để tạo thành nút nhầy bảo vệ. Chất nhầy loãng ra là đặc điểm của giai đoạn rụng trứng (dưới tác dụng của estrogen) để tạo điều kiện cho tinh trùng đi qua, trái ngược với tình trạng khi có thai (dưới tác dụng của progesterone).
+
+Câu 100. Trong ba tháng đầu thai kỳ, tử cung có hình dạng gì?
+A. Hình quả lê.
+B. Hình trứng.
+C. Hình cầu.
+D. Hình trụ.
+Đáp án: C
+Giải thích: Hình dạng của tử cung thay đổi trong thai kỳ. Ban đầu nó có hình quả lê, nhưng trong ba tháng đầu nó trở nên tròn hơn (hình cầu). Sau đó, khi thai nhi lớn lên, nó sẽ kéo dài ra và trở thành hình trứng.
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let skipMode = true;
+
+            lines.forEach(line => {
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                const isQuestionHeader = line.match(/^Câu\s*(\d+)[^\.\:]*[\.\:]?\s*(.*)/i);
+
+                if (isQuestionHeader) {
+                    skipMode = false;
+                    let id = isQuestionHeader[1];
+                    let textPart = isQuestionHeader[2] || '';
+                    currentQ = { id: id, question: textPart, options: {}, answer: '' };
+                } else if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; 
+                    }
+                } else if (!skipMode && currentQ) {
+                    if (isOptionA) currentQ.options['A'] = isOptionA[1].trim();
+                    else if (isOptionB) currentQ.options['B'] = isOptionB[1].trim();
+                    else if (isOptionC) currentQ.options['C'] = isOptionC[1].trim();
+                    else if (isOptionD) currentQ.options['D'] = isOptionD[1].trim();
+                    // Loại bỏ các tiêu đề bảng, phần, mục không phải là nội dung câu hỏi
+                    else if (!line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng|Cơ quan|Buồng trứng|Tử cung|Âm đạo|\[\.\.\.)/i)) {
+                        currentQ.question += (currentQ.question ? ' ' : '') + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(90 * 60); 
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => { if (appState === 'quiz') setIsPaused(!isPaused); };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                if (percent >= 0.9) return { title: "Kiến Thức Hoàn Hảo!", text: "Xuất sắc! Bạn đã nắm vững từng chi tiết giải phẫu của hệ sinh dục nữ.", icon: "fa-venus", color: "text-rose-600 bg-rose-50 border-rose-200" };
+                if (percent >= 0.7) return { title: "Rất Tốt!", text: "Bạn đã nắm khá vững bài. Chỉ cần ôn lại một chút về liên quan động tĩnh mạch là bạn sẽ đạt điểm tuyệt đối.", icon: "fa-stethoscope", color: "text-pink-500 bg-pink-50 border-pink-200" };
+                if (percent >= 0.5) return { title: "Cần Cố Gắng Hơn!", text: "Giải phẫu vùng chậu hông nữ khá phức tạp. Hãy xem lại cấu trúc tử cung và dây chằng nhé!", icon: "fa-book-medical", color: "text-orange-500 bg-orange-50 border-orange-200" };
+                return { title: "Hãy Ôn Tập Lại!", text: "Đừng nản chí! Hãy đọc kỹ giải thích trong tài liệu gốc để khơi thông lại hệ thống kiến thức và làm lại nhé!", icon: "fa-notes-medical", color: "text-red-500 bg-red-50 border-red-200" };
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-rose-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner"><i className="fa-solid fa-venus text-5xl text-white"></i></div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Hệ Sinh Dục Nữ</h1>
+                                <p className="text-rose-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-rose-100 p-3 rounded-xl text-rose-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p><p className="text-2xl font-black text-slate-800">{questions.length}</p></div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-orange-100 p-3 rounded-xl text-orange-600"><i className="fa-regular fa-clock text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p><p className="text-2xl font-black text-slate-800">90 Phút</p></div>
+                                    </div>
+                                </div>
+                                <div className="bg-rose-50 rounded-2xl p-6 mb-10 border border-rose-100 flex items-start gap-4 text-rose-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-rose-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-rose-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-rose-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button onClick={startQuiz} className="w-full bg-rose-600 hover:bg-rose-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-rose-600/40 flex items-center justify-center gap-3 uppercase tracking-wide">
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300 ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none`}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg"><i className="fa-solid fa-book-open text-xl text-rose-600"></i> Danh sách câu hỏi</h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}><i className="fa-solid fa-xmark text-xl"></i></button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                if (!!answers[i]) style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                if (currentIndex === i && appState !== 'review') style += " ring-2 ring-rose-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-orange-400 !bg-orange-50 text-orange-600";
+                                return (
+                                    <button key={i} onClick={() => { if (appState === 'review') { document.getElementById(`review-q-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { setCurrentIndex(i); } if(window.innerWidth < 768) setShowMatrix(false); }} className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}>
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-orange-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài</button>
+                            ) : appState === 'review' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors"><i className="fa-solid fa-arrow-left text-lg"></i> Về bảng điểm</button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-rose-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-rose-700 transition-colors"><i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu</button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-rose-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-rose-200"><i className="fa-solid fa-venus text-2xl"></i></div>
+                                <div className="hidden sm:block"><h1 className="text-sm font-black text-slate-800 uppercase tracking-tight">Hệ Sinh Dục Nữ</h1><p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu bởi TeamDrCat</p></div>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i> {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-rose-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                {appState === 'review' && <div className="px-5 py-2.5 rounded-2xl font-bold bg-orange-100 text-orange-700 flex items-center gap-2"><i className="fa-solid fa-eye text-lg"></i> <span className="hidden sm:inline">Chế độ xem lại</span></div>}
+                                <button className="md:hidden bg-rose-50 text-rose-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}><i className="fa-solid fa-bars text-lg"></i></button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-8"><i className="fa-solid fa-pause text-5xl"></i></div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <button onClick={togglePause} className="bg-rose-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-rose-200 hover:bg-rose-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50"><i className="fa-solid fa-shield-halved text-4xl"></i></div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            {msg && <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}><i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i><h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3><p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p></div>}
+                                            <div className="flex flex-col items-center gap-1 mb-8"><div className="flex items-baseline gap-2"><span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span><span className="text-2xl font-bold text-slate-300">/ {questions.length}</span></div><p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p></div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100"><p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p><p className="text-xl font-black text-emerald-700">{calculateScore()}</p></div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100"><p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p><p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p></div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100"><p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p><p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p></div>
+                                                <div className="bg-rose-50 p-3 rounded-xl border border-rose-100"><p className="text-[10px] font-black text-rose-600 uppercase mb-1">Cờ</p><p className="text-xl font-black text-rose-700">{flagged.size}</p></div>
+                                            </div>
+                                            <button onClick={restartQuiz} className="w-full bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide mb-3"><i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test</button>
+                                            <button onClick={() => { setAppState('review'); setCurrentIndex(0); }} className="w-full bg-rose-100 hover:bg-rose-200 text-rose-700 text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wide"><i className="fa-solid fa-eye text-xl"></i> Xem lại bài làm</button>
+                                        </div>
+                                    </div>
+                                ) : appState === 'review' ? (
+                                    <div className="space-y-6 animate-in fade-in duration-300">
+                                        <div className="bg-orange-50 p-4 rounded-2xl border border-orange-200 flex items-center justify-between shadow-sm sticky top-0 z-20"><h2 className="text-lg font-black text-orange-800 uppercase tracking-tight"><i className="fa-solid fa-list-check mr-2"></i> Danh sách tất cả câu hỏi</h2></div>
+                                        {questions.length > 0 ? questions.map((q, index) => {
+                                            const isSelected = !!answers[index];
+                                            const isCorrect = answers[index] === q.answer;
+                                            return (
+                                                <div key={index} id={`review-q-${index}`} className={`bg-white rounded-[1.5rem] shadow-sm border-2 p-6 md:p-8 relative overflow-hidden ${isSelected ? (isCorrect ? 'border-emerald-200' : 'border-red-200') : 'border-slate-200'}`}>
+                                                    <div className="flex justify-between items-center mb-6">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest text-white shadow-sm ${isSelected ? (isCorrect ? 'bg-emerald-500' : 'bg-red-500') : 'bg-slate-400'}`}>Câu {q.id}</span>
+                                                            {isSelected ? (isCorrect ? <span className="text-emerald-600 font-bold text-sm"><i className="fa-solid fa-check mr-1"></i>Đúng</span> : <span className="text-red-600 font-bold text-sm"><i className="fa-solid fa-xmark mr-1"></i>Sai</span>) : <span className="text-slate-500 font-bold text-sm"><i className="fa-solid fa-minus mr-1"></i>Chưa trả lời</span>}
+                                                        </div>
+                                                    </div>
+                                                    <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{q.question}</h3>
+                                                    <div className="grid gap-3">
+                                                        {['A', 'B', 'C', 'D'].map(key => {
+                                                            const label = q.options[key];
+                                                            if (!label) return null;
+                                                            const isUserChoice = answers[index] === key;
+                                                            const isCorrectOption = q.answer === key;
+                                                            let stateStyle = "border-slate-200 bg-slate-50 text-slate-500 opacity-70 grayscale";
+                                                            if (isCorrectOption) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm ring-1 ring-emerald-500";
+                                                            else if (isUserChoice) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            return (
+                                                                <div key={key} className={`w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 relative ${stateStyle}`}>
+                                                                    <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 ${isCorrectOption ? 'bg-emerald-500 text-white border-emerald-500' : isUserChoice ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-2 border-slate-200'}`}>{key}</span>
+                                                                    <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                    {isCorrectOption && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                    {isUserChoice && !isCorrectOption && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            );
+                                        }) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Vui lòng dán toàn bộ nội dung file Word vào biến <b>rawQuizData</b> trong mã nguồn.</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {questions.length > 0 ? (
+                                            <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                                <div className="flex justify-between items-center mb-6">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="bg-rose-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                        <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                    </div>
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${flagged.has(currentIndex) ? 'bg-orange-50 border-orange-400 text-orange-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600'}`}><i className="fa-solid fa-flag text-sm"></i><span className="hidden sm:inline">Đánh dấu</span></button>
+                                                </div>
+                                                <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+                                                <div className="grid gap-3">
+                                                    {['A', 'B', 'C', 'D'].map(key => {
+                                                        const label = currentQ?.options[key];
+                                                        if (!label) return null;
+                                                        const isSelected = answers[currentIndex] === key;
+                                                        const isCorrect = currentQ.answer === key;
+                                                        const showAnswerState = hasAnsweredCurrent;
+                                                        let stateStyle = "border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50/50";
+                                                        if (showAnswerState) {
+                                                            if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                            else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                        }
+                                                        return (
+                                                            <button key={key} onClick={() => handleSelectAnswer(key)} disabled={showAnswerState} className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}>
+                                                                <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${showAnswerState ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') : 'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600'}`}>{key}</span>
+                                                                <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                {showAnswerState && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                {showAnswerState && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200 mt-10">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Đang nạp dữ liệu. Vui lòng kiểm tra mã nguồn (index.html) xem biến <b>rawQuizData</b> đã được nạp chưa.</p>
+                                            </div>
+                                        )}
+
+                                        {questions.length > 0 && (
+                                            <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                                <button onClick={() => setCurrentIndex(p => Math.max(0, p - 1))} disabled={currentIndex === 0} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span></button>
+                                                <button onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))} disabled={currentIndex === questions.length - 1} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i></button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
